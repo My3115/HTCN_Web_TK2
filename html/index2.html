@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thuê sách</title>
+    <link rel="stylesheet" href="../css/bootstrap.css">
+    <script src="../js/jquery-3.7.1.min.js"></script>
+    <script src="../js/bootstrap.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-12 border">
+                <img src="/img/banner1.jpg" class="w-100" alt="banner">
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 border">
+                <ul class="nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#modalId">Thanh toán</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Liên hệ</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 border">
+                <h3 class="text-center mt-2">DANH SÁCH KHÁCH THUÊ SÁCH</h3>
+                <div class="table-responsive">
+                    <table class="table table-primary" id="tblds">
+                        <tr>
+                            <th>STT</th>
+                            <th>Họ tên</th>
+                            <th>Ngày mượn</th>
+                            <th>Ngày trả</th>
+                            <th>Số ngày</th>
+                            <th>Thể loại</th>
+                            <th>Số lượng</th>
+                            <th>Đơn giá</th>
+                            <th>Thành tiền</th>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-12 border">Mã: 23656951 - Họ tên: Phùng Tấn Thảo My - Lớp: DHHTTT19ATT</div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal fade" id="modalId" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">THÔNG TIN THUÊ</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="container-fluid">
+                        <form id="frmthue">
+                            <div class="mb-3">
+                                <label>Họ tên người mượn</label>
+                                <input type="text" class="form-control" id="txtht">
+                                <div id="err_ht" class="text-danger small"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Ngày thuê</label>
+                                <input type="date" class="form-control" id="txtnth">
+                                <div id="err_nth" class="text-danger small"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Ngày trả</label>
+                                <input type="date" class="form-control" id="txtnt">
+                                <div id="err_nt" class="text-danger small"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Mã sách</label>
+                                <input type="text" class="form-control" id="txtms" placeholder="VD: TN0001 hoặc TT1234">
+                                <div id="err_ms" class="text-danger small"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label>Chọn</label>
+                                <div class="col-8">
+                                    <div class="row">
+                                        <label>Thể loại</label>
+                                        <select id="theloai" class="form-select">
+                                            <option value="Thiếu nhi">Thiếu nhi</option>
+                                            <option value="Trinh thám">Trinh thám</option>
+                                        </select>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-6 mb-3">
+                                            <label>Số lượng</label>
+                                            <input type="number" class="form-control" id="txtsl" min="1" value="1">
+                                        </div>
+                                        <div class="col-6 mb-3">
+                                            <label>Đơn giá</label>
+                                            <select id="dongia" class="form-select">
+                                                <option value="1000">1.000</option>
+                                                <option value="2000">2.000</option>
+                                                <option value="3000">3.000</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+
+
+                                <div class="mb-3">
+                                    <label>Số ngày</label>
+                                    <input type="text" class="form-control" id="txtsn" readonly>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label>Thành tiền</label>
+                                    <input type="text" class="form-control" id="txttt" readonly>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-6 d-grid">
+                                        <button type="button" class="btn btn-success" id="btnThanhToan">Thanh toán</button>
+                                    </div>
+                                    <div class="col-6 d-grid">
+                                        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Hủy</button>
+                                    </div>
+                                </div>
+                        </form>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer">
+                        Mã sinh viên: 23656951 - Họ tên: Phùng Tấn Thảo My
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            let i = 1;
+
+            // Kiểm tra họ tên
+            function ktrHoTen() {
+                let ht = $("#txtht").val().trim();
+                let reg = /^[A-Z][a-z]+(\s[A-Z][a-z]+)+$/;
+                if (!reg.test(ht)) {
+                    $("#err_ht").text("Họ tên phải có ít nhất 2 từ và mỗi từ viết hoa chữ cái đầu.");
+                    return false;
+                }
+                $("#err_ht").text("");
+                return true;
+            }
+
+            // Kiểm tra ngày và tính số ngày
+            function ktrNgay() {
+                let nth = $("#txtnth").val();
+                let nt = $("#txtnt").val();
+                let valid = true;
+
+                if (nth === "") {
+                    $("#err_nth").text("Vui lòng chọn ngày thuê.");
+                    valid = false;
+                } else $("#err_nth").text("");
+
+                if (nt === "") {
+                    $("#err_nt").text("Vui lòng chọn ngày trả.");
+                    valid = false;
+                } else $("#err_nt").text("");
+
+                if (nth !== "" && nt !== "") {
+                    let d1 = new Date(nth);
+                    let d2 = new Date(nt);
+                    let diff = (d2 - d1) / (1000 * 60 * 60 * 24);
+                    if (diff <= 0) {
+                        $("#err_nt").text("Ngày trả phải sau ngày thuê.");
+                        $("#txtsn").val("");
+                        valid = false;
+                    } else {
+                        $("#err_nt").text("");
+                        $("#txtsn").val(diff);
+                    }
+                }
+                return valid;
+            }
+
+            // Kiểm tra mã sách
+            function ktrMa() {
+                let ma = $("#txtms").val().trim();
+                let reg = /^(TN|TT)[0-9]{4}$/;
+                if (!reg.test(ma)) {
+                    $("#err_ms").text("Mã sách phải có dạng TNxxxx hoặc TTxxxx (x là số).");
+                    return false;
+                }
+                $("#err_ms").text("");
+                return true;
+            }
+
+            // Tính thành tiền
+            function tinhTien() {
+                let sn = parseInt($("#txtsn").val()) || 0;
+                let sl = parseInt($("#txtsl").val()) || 0;
+                let dg = parseInt($("#dongia").val()) || 0;
+                let tt = sn * sl * dg;
+                $("#txttt").val(tt);
+            }
+
+            // Gọi tính tiền khi thay đổi các ô liên quan
+            $("#txtnth, #txtnt").on("change", function() {
+                if (ktrNgay()) tinhTien();
+            });
+            $("#txtsl, #dongia").on("input change", function() {
+                tinhTien();
+            });
+
+            // Xử lý khi bấm thanh toán
+            $("#btnThanhToan").click(function() {
+                let ok = ktrHoTen() & ktrNgay() & ktrMa();
+                if (!ok) return;
+
+                let ht = $("#txtht").val();
+                let nm = $("#txtnth").val();
+                let nt = $("#txtnt").val();
+                let sn = $("#txtsn").val();
+                let tl = $("#theloai").val();
+                let sl = $("#txtsl").val();
+                let dg = $("#dongia").val();
+                let tt = $("#txttt").val();
+
+                let row = `<tr>
+                <td>${i++}</td>
+                <td>${ht}</td>
+                <td>${nm}</td>
+                <td>${nt}</td>
+                <td>${sn}</td>
+                <td>${tl}</td>
+                <td>${sl}</td>
+                <td>${dg}</td>
+                <td>${tt}</td>
+            </tr>`;
+                $("#tblds").append(row);
+                $("#modalId").modal('hide');
+                $("#frmthue")[0].reset();
+                $("#txtsn").val("");
+                $("#txttt").val("");
+            });
+        </script>
+</body>
+
+</html>
